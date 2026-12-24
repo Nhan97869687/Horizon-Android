@@ -87,7 +87,7 @@ debug = "line-tables-only"
 
 [profile.release]
 opt-level = 3
-lto = "thin"
+lto = "fat"
 codegen-units = 1
 
 # Optimized but quick-to-link builds for iteration: cargo build --profile fast
