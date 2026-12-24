@@ -134,8 +134,9 @@ jobs:
       - name: Build the debug APK with Gradle
         env:
           ABI: ${{ inputs.abi }}
+          RUSTFLAGS: -C target-feature=+crc,+lse,+fp16,+dotprod
         run: |
-          python3 tools/android_build.py --abi "$ABI" --public --profile fast \
+          python3 tools/android_build.py --abi "$ABI" --public --profile release \
             --sdk "$ANDROID_HOME" --java-home "${JAVA_HOME_17_X64:-$JAVA_HOME}" --gradle "$(command -v gradle)" \
             --ndk-version 28.2.13676358 --build-tools-version 35.0.0 \
             --dev-build "${GITHUB_RUN_NUMBER}.${GITHUB_SHA:0:12}" \
